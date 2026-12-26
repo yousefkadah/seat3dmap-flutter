@@ -22,7 +22,7 @@ part 'controller.dart';
 /// for a venue from the Seat3DMap library.
 ///
 /// - Changing [publicKey], [event], [externalEvent], [mode], [venue], [layout], [origin],
-///   [widgetUrl], [maxSeats] or [title] reloads the widget.
+///   [widgetUrl], [maxSeats], [accessCode] or [title] reloads the widget.
 /// - Changing [lang], [theme] or [accent] switches in place; setting [accent] back to null goes
 ///   back to the dashboard colour.
 class Seat3DMap extends StatefulWidget {
@@ -39,6 +39,7 @@ class Seat3DMap extends StatefulWidget {
     this.theme,
     this.accent,
     this.maxSeats,
+    this.accessCode,
     this.height,
     this.widgetUrl,
     this.title,
@@ -93,6 +94,10 @@ class Seat3DMap extends StatefulWidget {
 
   /// Upper limit on seats per order, below the event's own limit.
   final int? maxSeats;
+
+  /// The code of a group of saved seats, such as a club's own block: this buyer can choose its
+  /// seats too. For a link into your app, take it from the link's `seatmap_code`.
+  final String? accessCode;
 
   /// Height in logical pixels. Null fills a parent of bounded height, or is 640.
   final double? height;
@@ -176,6 +181,7 @@ class _Seat3DMapState extends State<Seat3DMap> {
         widget.origin != old.origin ||
         widget.widgetUrl != old.widgetUrl ||
         widget.maxSeats != old.maxSeats ||
+        widget.accessCode != old.accessCode ||
         widget.title != old.title) {
       _load();
       return;
@@ -229,6 +235,7 @@ class _Seat3DMapState extends State<Seat3DMap> {
       theme: widget.theme,
       accent: widget.accent,
       maxSeats: widget.maxSeats,
+      accessCode: widget.accessCode,
       widgetUrl: widget.widgetUrl,
       title: widget.title,
     ));

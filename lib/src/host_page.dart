@@ -30,6 +30,7 @@ class HostPageOptions {
     this.theme,
     this.accent,
     this.maxSeats,
+    this.accessCode,
     this.widgetUrl,
     this.title,
   });
@@ -54,6 +55,7 @@ class HostPageOptions {
   /// Null uses the colour set for the site in the Seat3DMap dashboard.
   final Color? accent;
   final int? maxSeats;
+  final String? accessCode;
   final String? widgetUrl;
   final String? title;
 }
@@ -122,6 +124,7 @@ Map<String, Object> renderConfig(HostPageOptions options) {
     if (options.theme case final theme?) 'theme': theme.code,
     if (options.accent case final accent?) 'accent': accentHex(accent),
     if (maxSeats != null && maxSeats > 0) 'maxSeats': maxSeats,
+    if (options.accessCode case final code? when code.isNotEmpty) 'accessCode': code,
     if (options.widgetUrl case final url? when url.isNotEmpty) 'widgetUrl': url,
     if (options.title case final title? when title.isNotEmpty) 'title': title,
   };

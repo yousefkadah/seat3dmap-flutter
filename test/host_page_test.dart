@@ -43,9 +43,10 @@ void main() {
         theme: Seat3DMapTheme.dark,
         accent: Color(0xFF0B5FFF),
         maxSeats: 4,
+        accessCode: 'RED-2030',
         title: 'Seats',
       )),
-      {'publicKey': 'pk_live_1', 'event': 'evt_1', 'lang': 'ar', 'theme': 'dark', 'accent': '#0b5fff', 'maxSeats': 4, 'title': 'Seats'},
+      {'publicKey': 'pk_live_1', 'event': 'evt_1', 'lang': 'ar', 'theme': 'dark', 'accent': '#0b5fff', 'maxSeats': 4, 'accessCode': 'RED-2030', 'title': 'Seats'},
     );
     expect(renderConfig(const HostPageOptions(publicKey: 'pk', event: '', maxSeats: 0)), {'publicKey': 'pk'});
   });

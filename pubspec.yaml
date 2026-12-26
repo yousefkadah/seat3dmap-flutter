@@ -2,7 +2,7 @@ name: seat3dmap
 description: >-
   The Seat3DMap 3D "view from your seat" picker for Flutter apps on iOS and
   Android. Buyers pick seats; your app gets a hold id to book from your server.
-version: 0.4.0
+version: 0.5.0
 repository: https://github.com/yousefkadah/seat3dmap-flutter
 issue_tracker: https://github.com/yousefkadah/seat3dmap-flutter/issues
 topics:

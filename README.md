@@ -4,7 +4,7 @@ The Seat3DMap 3D "view from your seat" picker for Flutter apps on iOS and Androi
 
 ```yaml
 dependencies:
-  seat3dmap: ^0.4.0
+  seat3dmap: ^0.5.0
 ```
 
 ## How it works
@@ -49,7 +49,8 @@ const seatmap = new Seat3DMap(process.env.SEAT3DMAP_SECRET_KEY!)
 const hold = await seatmap.holds.get(req.body.holdId)
 if (hold.status !== 'active') return res.status(409).json({ error: 'seats_released' })
 const order = await createOrder(hold) // hold.seats, hold.total in hold.currency's minor unit
-// After payment: seatmap.holds.book(hold.id, { order_ref: order.id }, { idempotencyKey: `order-${order.id}` })
+// After payment, with the seats that were paid for:
+// seatmap.holds.book(hold.id, { order_ref: order.id, seat_ids: hold.seats.map((s) => s.id) }, { idempotencyKey: `order-${order.id}` })
 ```
 
 Never trust seats or prices sent by the app; read them from the hold. A full screen is in [`example/lib/main.dart`](example/lib/main.dart).
@@ -68,6 +69,7 @@ Never trust seats or prices sent by the app; read them from the hold. A full scr
 | `theme` | `Seat3DMapTheme.auto` (the widget's default, follows the device), `light`, `dark`. |
 | `accent` | Your brand colour (`Color?`), for buttons, links and highlights in light and dark. Sent as `#rrggbb`; alpha is dropped. Null uses the colour set for your site in the dashboard (Seat3DMap gold by default). |
 | `maxSeats` | Upper limit on seats per order, below the event's own limit. |
+| `accessCode` | The code of a group of saved seats, such as a club's or an agent's own block: this buyer can choose its seats too. Without it, the widget asks for a code when the event takes one. For a link into your app, take it from the link's `seatmap_code`. |
 | `height` | Logical pixels. Null fills a parent of bounded height (such as `Expanded`), or is 640. |
 | `widgetUrl` | Override the hosted widget's URL (staging, local development). |
 | `title` | Accessible name of the widget. |
@@ -84,7 +86,7 @@ Seats of the hall's accessible places have a `type`: `wheelchair`, `adapted` or 
 
 Prices (`seat.price`, `total`) are integers in the minor unit of the event's `currency`: 100 to one for ILS, AED, SAR, QAR, USD and EUR, 1000 to one for BHD, KWD and OMR (see `formatPrice` in the example app). `expiresAt` is a `DateTime`.
 
-- Changing `publicKey`, `event`, `externalEvent`, `mode`, `venue`, `layout`, `origin`, `widgetUrl`, `maxSeats` or `title` reloads the widget.
+- Changing `publicKey`, `event`, `externalEvent`, `mode`, `venue`, `layout`, `origin`, `widgetUrl`, `maxSeats`, `accessCode` or `title` reloads the widget.
 - Changing `lang`, `theme` or `accent` switches in place. Setting `lang` back to null keeps the current language; setting `accent` back to null goes back to the dashboard colour.
 - The widget takes every gesture that starts on it, so it can rotate and zoom inside a scroll view.
 - If iOS ends the WebView's web content process (memory pressure), the widget loads again.
@@ -103,7 +105,7 @@ Seat3DMap(
 )
 ```
 
-In view mode the widget holds nothing: `onSelectionChange`, `onCheckout` and `onHoldExpired` never run, and `maxSeats` is ignored. `onSeatView` runs each time a visitor opens the view from a seat, from the list, the row strip or the 3D map; `rowLabel` and `seatLabel` are as the venue's chart prints them (`12` or `א`, `7` or `A1`). `onReady` and `onError` work as usual. In book mode a `venue` alone is refused with an `invalid_options` error.
+In view mode the widget holds nothing: `onSelectionChange`, `onCheckout` and `onHoldExpired` never run, and `maxSeats` and `accessCode` are ignored. `onSeatView` runs each time a visitor opens the view from a seat, from the list, the row strip or the 3D map; `rowLabel` and `seatLabel` are as the venue's chart prints them (`12` or `א`, `7` or `A1`). `onReady` and `onError` work as usual. In book mode a `venue` alone is refused with an `invalid_options` error.
 
 ## Controller
 

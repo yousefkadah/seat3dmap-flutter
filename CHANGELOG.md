@@ -1,3 +1,7 @@
+## 0.5.0
+
+- `accessCode`: opens a group of saved seats, such as a club's or an agent's own block, to a buyer with its code. Without it, the widget asks for a code when the event takes one.
+
 ## 0.4.0
 
 The product is now called Seat3DMap (before 17 December 2026: SeatMap3D), and so is this package. Versions up to 0.3.0 were published as `seatmap3d`. They do not work with today's widget: move to this version.
